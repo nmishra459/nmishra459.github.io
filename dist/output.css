@@ -1261,3 +1261,27 @@ a:link {
   .sun-moon-emoji {
     cursor: pointer;
   }
+  /* Smooth light/dark transition: gradients can't animate, so a dark layer fades over the light one */
+  body.light-mode, body.dark-mode {
+    background-image: linear-gradient(to bottom right, #8aeaea, white);
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: #010409;
+    opacity: 0;
+    transition: opacity 0.8s ease;
+    z-index: -1;
+    pointer-events: none;
+  }
+  body.dark-mode::before {
+    opacity: 1;
+  }
+  body, body *:not(.btn) {
+    transition: background-color 0.8s ease, color 0.8s ease, border-color 0.8s ease, box-shadow 0.8s ease;
+  }
+  /* No fade on page load, only when toggling */
+  body.preload, body.preload *, body.preload::before {
+    transition: none !important;
+  }
