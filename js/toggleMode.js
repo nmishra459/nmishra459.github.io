@@ -30,4 +30,5 @@
       body.classList.add("light-mode");
       document.getElementById("sunMoonEmoji").innerText = "☀️";
     }
+    requestAnimationFrame(() => requestAnimationFrame(() => body.classList.remove("preload")));
   }
